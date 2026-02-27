@@ -16,6 +16,23 @@ function manualToLow(str) {
 
 
 const url = "https://jsonplaceholder.typicode.com/users";
+
+fetch(url)
+  .then((response) => {
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    return response.json();
+  })
+  .then((result) => {
+    const daftarEmailKecil = result.map((user) => manualToLow(user.email));
+
+    console.log("Hasil Array:", daftarEmailKecil);
+  })
+  .catch((err) => {
+    console.error("Terjadi error:", err);
+  });
+
 (async () => {
     try {
         const response = await fetch(url)
@@ -23,16 +40,15 @@ const url = "https://jsonplaceholder.typicode.com/users";
             throw response.status
         }
         const result = await response.json()
-        
+        let emailKecil = []
         for (let i = 0; i<result.length; i++){
         //let hurufKecil = result[i].email.toLowerCase()
         //console.log(hurufKecil)
         tampil = manualToLow(result[i].email)
-        console.log(tampil)   
+        emailKecil[i] = tampil
     }
-
+        console.log(emailKecil)
     } catch (err){
         console.log("error",err)
     }
 })()
-
