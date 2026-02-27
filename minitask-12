@@ -1,0 +1,38 @@
+function manualToLow(str) {
+  let hasil = "";
+  for (let i = 0; i < str.length; i++) {
+
+    let code = str.charCodeAt(i);
+    if (code >= 65 && code <= 90) {
+
+      hasil += String.fromCharCode(code + 32);
+    } else {
+
+      hasil += str[i];
+    }
+  }
+  return hasil;
+}
+
+
+const url = "https://jsonplaceholder.typicode.com/users";
+(async () => {
+    try {
+        const response = await fetch(url)
+        if (!response.ok){
+            throw response.status
+        }
+        const result = await response.json()
+        
+        for (let i = 0; i<result.length; i++){
+        //let hurufKecil = result[i].email.toLowerCase()
+        //console.log(hurufKecil)
+        tampil = manualToLow(result[i].email)
+        console.log(tampil)   
+    }
+
+    } catch (err){
+        console.log("error",err)
+    }
+})()
+
